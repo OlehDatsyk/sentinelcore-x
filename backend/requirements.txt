@@ -1,0 +1,15 @@
+# Runtime dependencies. Each one has a job the standard library cannot do safely.
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+sqlalchemy>=2.0.30,<3.0
+alembic>=1.13,<2.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+email-validator>=2.1,<3.0
+python-multipart>=0.0.18        # multipart/form-data parsing for log uploads
+argon2-cffi>=23.1               # password hashing
+cryptography>=46.0.0            # Fernet encryption of workspace integration keys
+httpx>=0.27,<1.0                # OpenAI, Gemini, VirusTotal, AbuseIPDB clients
+anthropic>=2.0,<3.0             # official Claude SDK
+reportlab>=4.2,<5.0             # PDF report rendering (pure Python, works on Windows)
+psycopg[binary]>=3.2,<4.0       # PostgreSQL driver

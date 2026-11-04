@@ -1,0 +1,85 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080d18;
+  --color-sidebar: #0b1220;
+  --color-card: #111b2b;
+  --color-raised: #162235;
+  --color-line: #233249;
+  --color-line-soft: #1a2738;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2f74e6;
+  --color-cyan: #22d3ee;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-crit: #ef4444;
+  --color-ink: #f1f5f9;
+  --color-ink-2: #94a3b8;
+  --color-ink-3: #7c8ba1;
+
+  /* Severity colours were checked for colour-blind separation on the card surface. */
+  --color-sev-critical: #ef4444;
+  --color-sev-high: #fb923c;
+  --color-sev-medium: #fde047;
+  --color-sev-low: #3b82f6;
+  --color-sev-info: #94a3b8;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+
+  --animate-fade: fade 0.14s ease-out;
+  --animate-slide: slide 0.18s ease-out;
+  --animate-pop: pop 0.14s ease-out;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-arrive: arrive 1.6s ease-out;
+
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes pop { from { transform: translateY(4px) scale(0.99); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes arrive { from { background-color: rgb(34 211 238 / 0.16); } to { background-color: transparent; } }
+}
+
+@layer base {
+  html { background: var(--color-bg); color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+  button, select, [role="button"] { cursor: pointer; }
+  button:disabled, select:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 1px; border-radius: 4px; }
+  ::selection { background: rgb(59 130 246 / 0.4); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+  svg { flex-shrink: 0; }
+}
+
+/* A slashed zero: the default dotted zero reads like an 8 at this size, which is unsafe for IP addresses. */
+.font-mono { font-feature-settings: "zero" 1, "calt" 0; }
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-raised) 25%, #1d2c42 50%, var(--color-raised) 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 4px;
+}
+
+.recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,5 @@
+Oct 28 06:00:00 sensor-02 CEF:0|SentinelSample|IDS|1.0|2001219|Possible SSH scan|5|src=198.51.100.88 dst=10.20.1.5 dpt=22
+Oct 28 06:02:00 sensor-02 CEF:0|SentinelSample|IDS|1.0|2013028|Suspicious outbound user agent|4|src=10.20.6.14 dst=192.0.2.14 dpt=443
+Oct 28 06:05:00 sensor-02 CEF:0|SentinelSample|EDR|1.0|M-1001|Trojan quarantined on host|8|src=10.20.6.14 duser=carol fname=invoice_tool.exe
+Oct 28 06:09:00 sensor-02 CEF:0|SentinelSample|IDS|1.0|2024897|Possible command and control beacon|9|src=10.20.6.14 dst=192.0.2.14 dpt=8443
+Oct 28 06:12:00 sensor-02 CEF:0|SentinelSample|WAF|1.0|942100|SQL injection attack detected|7|src=192.0.2.77 dst=10.20.2.9 dpt=443

@@ -1,0 +1,44 @@
+# Run with: docker compose up --build
+# Requires SECRET_KEY and POSTGRES_PASSWORD in the environment or a .env file.
+# Put a TLS-terminating reverse proxy in front: production mode sets Secure cookies.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sentinelcore
+      POSTGRES_USER: sentinelcore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinelcore"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+      DATABASE_URL: postgresql://sentinelcore:${POSTGRES_PASSWORD}@db:5432/sentinelcore
+      TRUST_PROXY_HEADERS: "true"
+      SEED_DEMO_ACCOUNT: ${SEED_DEMO_ACCOUNT:-false}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+    ports:
+      # Loopback only: the reverse proxy runs on this host. TRUST_PROXY_HEADERS is on, so publishing
+      # this port on a public interface would let clients forge their IP address.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - appdata:/app/backend/data
+
+volumes:
+  pgdata:
+  appdata:

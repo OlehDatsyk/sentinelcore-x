@@ -1,0 +1,8 @@
+# Pinned to correctness rules, so a new Ruff release can't change what CI enforces.
+target-version = "py312"
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B"]
+
+[lint.per-file-ignores]
+"tests/*" = ["B008"]
