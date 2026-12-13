@@ -17,6 +17,10 @@ Security monitoring, log analysis, threat intelligence, incident management and 
 
 </div>
 
+> **Live demo:** [sentinelcore-x.onrender.com](https://sentinelcore-x.onrender.com) · **Repository:** [OlehDatsyk/sentinelcore-x](https://github.com/OlehDatsyk/sentinelcore-x)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 ![Security overview dashboard](docs/screenshots/02-overview.png)
 
 > **Project status:** v0.9.0 is a pre-release. All application features run and are covered by automated tests, but live calls to AI and threat intelligence providers have only been tested against simulated responses, because no API keys were available during development. See [Limitations](#limitations).
