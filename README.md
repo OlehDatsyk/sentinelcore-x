@@ -427,7 +427,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## License
 
-**No license has been selected yet.** Until one is added, the default copyright rules apply: others may view this repository, but have no permission to use, modify or distribute the code.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
 
 ## Disclaimer
 

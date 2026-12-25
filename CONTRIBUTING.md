@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in SentinelCore AI. No license has been selected for this project yet, so please open an issue to discuss your idea before starting significant work.
+Thank you for your interest in SentinelCore AI. The project is released under the [MIT License](LICENSE), and contributions are accepted under the same licence. Please open an issue to discuss your idea before starting significant work.
 
 **Security problems:** please don't open a public issue. Follow [SECURITY.md](SECURITY.md).
 
